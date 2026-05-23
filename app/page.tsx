@@ -1,65 +1,90 @@
-import Image from "next/image";
+"use client";
 
-export default function Home() {
+import { useRef } from "react";
+
+export default function RomanticSite() {
+  const audioRef = useRef<HTMLAudioElement>(null);
+
+  const handleButtonClick = () => {
+    const password = prompt("ادخلي الباسورد 💖");
+    if (password === "19.5.2003") {
+      if (audioRef.current) {
+        audioRef.current.play();
+      }
+      alert("أهلًا بأجمل أروى 💗");
+    } else {
+      alert("الباسورد غلط 😢");
+    }
+  };
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <div className="min-h-screen bg-gradient-to-br from-pink-200 via-pink-300 to-rose-400 overflow-hidden relative flex items-center justify-center p-4">
+      {/* Floating Hearts */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+        {Array.from({ length: 25 }).map((_, i) => (
+          <div
+            key={i}
+            className="absolute text-pink-100 animate-float"
+            style={{
+              left: `${(i * 17) % 100}%`,
+              top: `${(i * 23) % 100}%`,
+              fontSize: `${(i % 3) * 10 + 15}px`,
+              animationDelay: `${i * 0.2}s`,
+              animationDuration: `${3 + (i % 4)}s`,
+            }}
+          >
+            ❤
+          </div>
+        ))}
+      </div>
+
+      <div className="backdrop-blur-xl bg-white/20 border border-white/30 shadow-2xl rounded-3xl max-w-2xl w-full p-6 md:p-10 relative z-10 text-center">
+        <h1 className="text-4xl md:text-6xl font-bold text-white drop-shadow-lg mb-4">
+          Arwa ❤
+        </h1>
+
+        <p className="text-white text-lg md:text-xl mb-6 opacity-90">
+          19.5.2003
+        </p>
+
+        <div className="flex justify-center gap-4 mb-8">
+          <div className="w-36 h-36 md:w-48 md:h-48 rounded-3xl shadow-2xl border-4 border-white bg-gradient-to-br from-pink-300 to-rose-400 flex items-center justify-center hover:scale-105 transition duration-500">
+            <span className="text-6xl md:text-7xl">💕</span>
+          </div>
+          <div className="w-36 h-36 md:w-48 md:h-48 rounded-3xl shadow-2xl border-4 border-white bg-gradient-to-br from-rose-300 to-pink-400 flex items-center justify-center hover:scale-105 transition duration-500">
+            <span className="text-6xl md:text-7xl">🌹</span>
+          </div>
+        </div>
+
+        <div className="bg-white/20 rounded-3xl p-6 text-white text-lg leading-9 shadow-xl border border-white/20">
+          <p className="text-right" dir="rtl">
+            أروى... كل كلام حبي ليكي خلاص قولتلو 💗
+            <br />
+            بس أحب أقولك متزعليش مني.
+            <br />
+            أنا بحبك جدًا، وكل عيد وإنتِ عيدي 🎀
+            <br />
+            ومتبعيديش عني تاني ✨
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+
+        <div className="mt-8">
+          <button
+            onClick={handleButtonClick}
+            className="bg-white text-pink-500 font-bold px-8 py-4 rounded-full shadow-2xl hover:scale-110 hover:bg-pink-50 transition duration-300 text-lg cursor-pointer"
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+            اضغطي هنا يا أروى 💕
+          </button>
         </div>
-      </main>
+
+        <div className="mt-10 text-white/80 text-sm">
+          Made with love by Mostafa 💗
+        </div>
+      </div>
+
+      <audio ref={audioRef} loop>
+        <source src="/song.m4a" type="audio/mp4" />
+      </audio>
     </div>
   );
 }
